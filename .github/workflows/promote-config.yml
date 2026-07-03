@@ -56,11 +56,13 @@ jobs:
           path: fcos
           token: ${{ secrets.COREOSBOT_RELENG_TOKEN }}
           submodules: true
+          persist-credentials: false
       - name: Checkout fedora-coreos-releng-automation
         uses: actions/checkout@v3
         with:
           repository: coreos/fedora-coreos-releng-automation
           path: fcos-releng-auto
+          persist-credentials: false
       - name: Prepare pull request
         run: |
           cd fcos

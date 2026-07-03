@@ -48,6 +48,7 @@ jobs:
           # We need an unbroken commit chain when pushing to the fork.  Don't
           # make assumptions about which commits are already available there.
           fetch-depth: 0
+          persist-credentials: false
       - name: Check out fedora-coreos-stream-generator
         uses: actions/checkout@v3
         with:
@@ -55,6 +56,7 @@ jobs:
           path: generator
           # We need Git tags for the metadata.generator field
           fetch-depth: 0
+          persist-credentials: false
       - name: Build fedora-coreos-stream-generator
         working-directory: generator
         run: make
