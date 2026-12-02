@@ -84,7 +84,7 @@ jobs:
                 .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '')
                 .trim();
               if (dryRun) {
-                planned.push(`${stream}: ${title}`);
+                planned.push(title);
                 continue;
               }
 

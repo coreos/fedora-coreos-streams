@@ -32,9 +32,9 @@ like this:
 Mode: dry run
 Release date: 2026-09-29
 Would create:
-stable: stable: new release on 2026-09-29
-testing: testing: new release on 2026-09-29
-next: next: new release on 2026-09-29
+stable: new release on 2026-09-29
+testing: new release on 2026-09-29
+next: new release on 2026-09-29
 ```
 
 <details>
