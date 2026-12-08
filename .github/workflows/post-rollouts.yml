@@ -1,7 +1,7 @@
 ---
 name: Post rollouts to PR
 on:
-  workflow_run:
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: ["Print rollouts"]
     types:
       - completed
