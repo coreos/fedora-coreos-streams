@@ -13,9 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Genericize metadata
         run: |
           # Cache data from PR head
@@ -49,7 +50,7 @@ jobs:
               head/genericize-stream.py "head/${stream}" > "new/${stream}"
           done
       - name: Compare genericized metadata
-        uses: coreos/actions-lib/check-diff@main
+        uses: coreos/actions-lib/check-diff@ff4ad41370275accd85c6b3ef838289ece0f0f72 # main
         with:
           basedir: old
           patchdir: new

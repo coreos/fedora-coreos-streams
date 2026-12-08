@@ -13,7 +13,7 @@ jobs:
     name: Open promotion pull request
     if: ${{ github.event.label.name == 'ok-to-promote' }}
     runs-on: ubuntu-latest
-    container: quay.io/fedora/fedora:latest
+    container: quay.io/fedora/fedora:latest # zizmor: ignore[unpinned-images]
     steps:
       - name: Install dependencies
         run: dnf install -y git jq
@@ -49,18 +49,20 @@ jobs:
           echo "target_stream=${title%:*}" >> $GITHUB_ENV
           echo "src_stream=${src_stream}" >> $GITHUB_ENV
       - name: Checkout fedora-coreos-config
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
           repository: coreos/fedora-coreos-config
           ref: ${{ env.target_stream }}
           path: fcos
           token: ${{ secrets.COREOSBOT_RELENG_TOKEN }}
           submodules: true
+          persist-credentials: false
       - name: Checkout fedora-coreos-releng-automation
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
           repository: coreos/fedora-coreos-releng-automation
           path: fcos-releng-auto
+          persist-credentials: false
       - name: Prepare pull request
         run: |
           cd fcos
@@ -69,7 +71,7 @@ jobs:
           ../fcos-releng-auto/scripts/promote-config.sh ${src_stream}
           echo "commit_title=$(git log --pretty=format:%s -1 HEAD)" >> $GITHUB_ENV
       - name: Open pull request
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c # v6
         with:
           token: ${{ secrets.COREOSBOT_RELENG_TOKEN }}
           path: fcos
